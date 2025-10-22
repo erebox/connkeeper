@@ -1,0 +1,29 @@
+#include <windows.h>
+#include "resource.h"
+
+IDI_MYICON ICON "connkeeper.ico"
+
+IDD_MAIN_UI DIALOGEX 0, 0, 480, 280
+STYLE DS_SETFONT | DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU | WS_MINIMIZEBOX
+CAPTION "ConnKeeper - Configurazione e Monitor"
+FONT 8, "MS Shell Dlg"
+{
+    CONTROL "Configurazione", -1, "Button", BS_GROUPBOX | WS_CHILD | WS_VISIBLE, 5, 5, 425, 35
+
+    CONTROL "Timeout (sec):", -1, "Static", WS_CHILD | WS_VISIBLE, 12, 18, 55, 10
+    CONTROL "", IDC_TIMEOUT_EDIT, "Edit", WS_CHILD | WS_VISIBLE | WS_BORDER | ES_NUMBER, 65, 16, 30, 14
+    
+    CONTROL "Indirizzo:", -1, "Static", WS_CHILD | WS_VISIBLE, 105, 18, 40, 10
+    CONTROL "", IDC_ADDRESS_EDIT, "Edit", WS_CHILD | WS_VISIBLE | WS_BORDER, 140, 16, 190, 14
+    
+    CONTROL "Log", IDC_ENABLE_LOG_CHECKBOX, "Button", BS_AUTOCHECKBOX | WS_CHILD | WS_VISIBLE | WS_TABSTOP, 340, 18, 30, 12
+    
+    CONTROL "Salva INI", IDC_SAVE_CONFIG, "Button", WS_CHILD | WS_VISIBLE | WS_TABSTOP, 370, 16, 50, 14
+        
+    CONTROL "Monitor", -1, "Button", BS_GROUPBOX | WS_CHILD | WS_VISIBLE, 5, 45, 470, 230
+    CONTROL "", IDC_MONITOR_LOG, "Edit", ES_AUTOVSCROLL | ES_MULTILINE | ES_READONLY | WS_CHILD | WS_VISIBLE | WS_VSCROLL | WS_BORDER, 12, 60, 458, 210
+
+    PUSHBUTTON "Chiudi", IDCANCEL, 438, 8, 36, 32
+}
+//CONTROL "...", ID, "Type", Style, X, Y, W, H
+
